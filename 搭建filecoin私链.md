@@ -56,7 +56,7 @@ make 2k
 ./lotus-storage-miner run --nosync
 ```
 ### 5. 存取文件
-1. 创建一个文件，不要超过2KB
+1. 创建一个文件(比如example.txt)，不要超过2KB
 2. 将文件导入本地client node，生成文件CID
 ```
 ./lotus client import example.txt
