@@ -5,6 +5,7 @@ filecoin有四种实现：
 * forest(Rust)
 
 filecoin节点类型及功能
+![](./images/filecoin-nodes.png)
 
 ## 使用lotus搭建filecoin私链（MAC）
 ### 1. 安装依赖
