@@ -52,3 +52,23 @@ make 2k
 ```
 ./lotus-storage-miner run --nosync
 ```
+### 5. 存取文件
+1. 创建一个文件，不要超过2KB
+2. 将文件导入本地client node，生成文件CID
+```
+lotus client import example.txt
+```
+查看client node导入的文件
+```
+lotus client local
+```
+3. 查找合适的存储矿工及报价（该私链上只有一个存储矿工）
+查看存储矿工列表
+```
+lotus state list-miners
+```
+查看某个存储矿工deal
+```
+lotus client query-ask  t01000
+```
+4. 
