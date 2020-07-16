@@ -4,6 +4,8 @@ filecoin有四种实现：
 * fuhon(C++)
 * forest(Rust)
 
+filecoin节点类型及功能
+
 ## 使用lotus搭建filecoin私链（MAC）
 ### 1. 安装依赖
 ```
