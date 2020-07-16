@@ -26,7 +26,7 @@ sudo make install
 ```
 make 2k
 ```
-#### 2. 下载赋值证明所需的对应（2KB）参数，用于零知识证明算法Groth
+#### 2. 下载复制证明所需的对应（2KB）参数，用于零知识证明算法Groth
 ```
 ./lotus fetch-params 2048
 ```
