@@ -56,19 +56,36 @@ make 2k
 1. 创建一个文件，不要超过2KB
 2. 将文件导入本地client node，生成文件CID
 ```
-lotus client import example.txt
+./lotus client import example.txt
 ```
 查看client node导入的文件
 ```
-lotus client local
+./lotus client local
 ```
 3. 查找合适的存储矿工及报价（该私链上只有一个存储矿工）
 查看存储矿工列表
 ```
-lotus state list-miners
+./lotus state list-miners
 ```
 查看某个存储矿工deal
 ```
-lotus client query-ask  t01000
+./lotus client query-ask  t01000
 ```
-4. 
+4. 完成deal，将文件给存储矿工
+```
+./lotus client deal --from=t3vcezgebcviucat5uwnpxp5d4dlc2ggvoxlssk3twktgf3sfvl54g2pen5o3rnckhmafzeims3znfaei6b2zq bafkreiayciipr6ohphbg3iozwidvxxqbe4yc5yhd7sryzgud6wy53ds5hm t01000 0.0000000005 100
+```
+其中`--from`参数从localnet.json获取
+
+查看deal状态
+```
+./lotus client list-deals
+```
+5. 获取文件
+```
+./lotus client retrieve --from=t3vcezgebcviucat5uwnpxp5d4dlc2ggvoxlssk3twktgf3sfvl54g2pen5o3rnckhmafzeims3znfaei6b2zq --miner=t01000 bafkreiayciipr6ohphbg3iozwidvxxqbe4yc5yhd7sryzgud6wy53ds5hm output.txt
+```
+6. 查询账户余额
+```
+./lotus wallet  balance t3vcezgebcviucat5uwnpxp5d4dlc2ggvoxlssk3twktgf3sfvl54g2pen5o3rnckhmafzeims3znfaei6b2zq
+```
