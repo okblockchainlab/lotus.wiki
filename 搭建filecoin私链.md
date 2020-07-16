@@ -25,33 +25,33 @@ sudo make install
 至此，本地源码编译成功
 ### 4. 启动本地私链
 本地私链中存储矿工采用2个sector、每个sector 2KB的模式
-#### 1. 为2KB sector编译对应的可执行程序
+1. 为2KB sector编译对应的可执行程序
 ```
 make 2k
 ```
-#### 2. 下载复制证明所需的对应（2KB）参数，用于零知识证明算法Groth
+2. 下载复制证明所需的对应（2KB）参数，用于零知识证明算法Groth
 ```
 ./lotus fetch-params 2048
 ```
-#### 3. pre-seal sector
+3. pre-seal sector
 ```
 ./lotus-seed pre-seal --sector-size 2KiB --num-sectors 2
 ```
-#### 4. 创建genesis block并启动client node
+4. 创建genesis block并启动client node
 ```
 ./lotus-seed genesis new localnet.json
 ./lotus-seed genesis add-miner localnet.json ~/.genesis-sectors/pre-seal-t01000.json
 ./lotus daemon --lotus-make-genesis=dev.gen --genesis-template=localnet.json --bootstrap=false
 ```
-#### 5. 在另一个终端执行，导入miner key
+5. 在另一个终端执行，导入miner key
 ```
 ./lotus wallet import ~/.genesis-sectors/pre-seal-t01000.key
 ```
-#### 6. 初始化存储矿工
+6. 初始化存储矿工
 ```
 ./lotus-storage-miner init --genesis-miner --actor=t01000 --sector-size=2KiB --pre-sealed-sectors=~/.genesis-sectors --pre-sealed-metadata=~/.genesis-sectors/pre-seal-t01000.json --nosync
 ```
-#### 7. 启动存储矿工
+7. 启动存储矿工
 ```
 ./lotus-storage-miner run --nosync
 ```
