@@ -95,6 +95,34 @@ make 2k
 ```
 ./lotus wallet  balance t3vcezgebcviucat5uwnpxp5d4dlc2ggvoxlssk3twktgf3sfvl54g2pen5o3rnckhmafzeims3znfaei6b2zq
 ```
+### 6. 加入新节点（client node）
+1. 获取已有网络的创世文件，在另一台机器启动本地节点
+```
+./lotus daemon --genesis=dev.gen --bootstrap=false
+```
+其中`dev.gen`为创世文件，在上面步骤`4.4`中由`--lotus-make-genesis=dev.gen`参数指定生成，需要复制到本地
+
+2. 将节点连接已有网络
+本地节点启动后，并没有跟原私链没有网络联系，需要手动设置连接
+首先，获取原私链节点监听地址。在原私链节点机器执行
+```
+./lotus net listen
+
+# 返回
+/ip4/127.0.0.1/tcp/34313/p2p/12D3KooWSKqoCW56rMN25gZvEaaH4SEq4sgYC39P8ocQSLvEURkW
+/ip4/192.168.13.130/tcp/34313/p2p/12D3KooWSKqoCW56rMN25gZvEaaH4SEq4sgYC39P8ocQSLvEURkW
+/ip6/::1/tcp/44953/p2p/12D3KooWSKqoCW56rMN25gZvEaaH4SEq4sgYC39P8ocQSLvEURkW
+```
+选择其中一个本地节点可连通的地址，如`/ip4/192.168.13.130/tcp/34313/p2p/12D3KooWSKqoCW56rMN25gZvEaaH4SEq4sgYC39P8ocQSLvEURkW`
+
+然后，本地节点执行
+```
+./lotus net connect /ip4/192.168.13.130/tcp/34313/p2p/12D3KooWSKqoCW56rMN25gZvEaaH4SEq4sgYC39P8ocQSLvEURkW
+```
+连接成功后，lotus daemon开始同步区块.
+
+可以执行`./lotus net peers`查看连接节点
+也可以`./lotus sync status`查看同步状态
 
 ## lotus常用命令
 ### Lotus
