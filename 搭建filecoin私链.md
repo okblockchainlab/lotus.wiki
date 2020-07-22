@@ -130,7 +130,15 @@ make 2k
 #### 1. 修改storage miner ListenAddress
 修改矿工`~/.lotusstorage/config.toml`配置文件中的`ListenAddress`的IP为**新增worker可连接的地址**
 
-比如内网地址`ListenAddress = "/ip4/192.168.13.130/tcp/2345/http"`，或者直接用`0.0.0.0`
+```
+[API]
+  ListenAddress = "/ip4/127.0.0.1/tcp/2345/http"
+#  RemoteListenAddress = "127.0.0.1:2345"
+#  Timeout = "30s"
+#
+```
+
+比如内网地址`/ip4/192.168.13.130/tcp/2345/http`，或者直接用`0.0.0.0`
 
 #### 2. 生成auth token并设置worker环境变量
 * 在矿工节点，生成api token
