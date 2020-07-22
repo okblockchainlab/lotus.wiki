@@ -123,3 +123,35 @@ make 2k
 
 可以执行`./lotus net peers`查看连接节点
 也可以`./lotus sync status`查看同步状态
+
+### 7. 加入新节点（storage miner node）
+
+### 8. 加入新节点（seal worker node）
+#### 1. 修改storage miner ListenAddress
+修改矿工`~/.lotusstorage/config.toml`配置文件中的`ListenAddress`的IP为**新增worker可连接的地址**
+
+比如内网地址`ListenAddress = "/ip4/192.168.13.130/tcp/2345/http"`，或者直接用`0.0.0.0`
+
+#### 2. 生成auth token并设置worker环境变量
+* 在矿工节点，生成api token
+```
+./lotus-storage-miner auth create-token --perm admin
+```
+如`eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWFkIiwid3JpdGUiLCJzaWduIiwiYWRtaW4iXX0.Qo29Qq6qBjrxMmcCvWYcq9SNZ-DVE9H6DbkMIoUrAZc`
+
+* 查看矿工API path
+```
+cat ~/.lotusstorage/api
+```
+如`/ip4/192.168.13.130/tcp/2345/http`
+
+* 在新增worker环境，设置环境变量`STORAGE_API_INFO`
+```
+# 格式为 TOKEN:STORAGE_NODE_MULTIADDR
+export STORAGE_API_INFO=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWFkIiwid3JpdGUiLCJzaWduIiwiYWRtaW4iXX0.Qo29Qq6qBjrxMmcCvWYcq9SNZ-DVE9H6DbkMIoUrAZc:/ip4/192.168.13.130/tcp/2345/http
+```
+#### 3. 启动worker
+```
+./lotus-seal-worker run --address 10.0.66.14:2347
+```
+其中`--address`必须是矿工可连接到的地址
