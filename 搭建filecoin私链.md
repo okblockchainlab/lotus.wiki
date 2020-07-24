@@ -98,6 +98,7 @@ make 2k
 ### 6. 加入新节点（client node）
 #### 1. 获取已有网络的创世文件，在另一台机器启动本地节点
 ```
+rm -r ~/.lotus
 ./lotus daemon --genesis=dev.gen --bootstrap=false
 ```
 其中`dev.gen`为创世文件，在上面步骤`4.4`中由`--lotus-make-genesis=dev.gen`参数指定生成，需要复制到本地
