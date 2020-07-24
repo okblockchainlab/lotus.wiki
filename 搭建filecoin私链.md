@@ -74,24 +74,38 @@ make 2k
 ```
 ./lotus client query-ask  t01000
 ```
-4. 完成deal，将文件给存储矿工
+4. 创建一个新账户并给其转账
 ```
-./lotus client deal --from=t3vcezgebcviucat5uwnpxp5d4dlc2ggvoxlssk3twktgf3sfvl54g2pen5o3rnckhmafzeims3znfaei6b2zq bafkreiayciipr6ohphbg3iozwidvxxqbe4yc5yhd7sryzgud6wy53ds5hm t01000 0.0000000005 100
+# 新建账户
+./lotus wallet new
+# 查看钱包账户列表
+./lotus wallet list
+# 转账
+./lotus send --source=t3weytekfbhjwq2txzrj5ervupjfdmwm6hg6mhzlcvh64qwey4oqwosznwibspp54ukqvq5opycy62rromhkoq t1gywhrmvyjaaodroyjycx37umoqaw5oie3mpcnza 10000000
 ```
-* `--from`参数从localnet.json获取
+其中，`--source`为from地址，`t1gywhrmvyjaaodroyjycx37umoqaw5oie3mpcnza`为新建账户地址
+
+5. 完成deal，将文件给存储矿工
+```
+./lotus client deal --from=t1gywhrmvyjaaodroyjycx37umoqaw5oie3mpcnza bafkreiayciipr6ohphbg3iozwidvxxqbe4yc5yhd7sryzgud6wy53ds5hm t01000 0.0000000005 100
+```
+* `--from`为新增账户地址
 * `bafkreiayciipr6ohphbg3iozwidvxxqbe4yc5yhd7sryzgud6wy53ds5hm`为import后返回的CID
+* `t01000`为选择存储文件的矿工
+* `0.0000000005`为存储价格
+* `100`为存储时长（block？epoch？）
 
 查看deal状态
 ```
 ./lotus client list-deals
 ```
-5. 获取文件
+6. 获取文件
 ```
 ./lotus client retrieve --from=t3vcezgebcviucat5uwnpxp5d4dlc2ggvoxlssk3twktgf3sfvl54g2pen5o3rnckhmafzeims3znfaei6b2zq --miner=t01000 bafkreiayciipr6ohphbg3iozwidvxxqbe4yc5yhd7sryzgud6wy53ds5hm output.txt
 ```
 参数说明同上
 
-6. 查询账户余额
+7. 查询账户余额
 ```
 ./lotus wallet  balance t3vcezgebcviucat5uwnpxp5d4dlc2ggvoxlssk3twktgf3sfvl54g2pen5o3rnckhmafzeims3znfaei6b2zq
 ```
