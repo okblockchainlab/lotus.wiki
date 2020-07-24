@@ -170,6 +170,17 @@ rm -r ~/.lotusstorage
 ```
 
 ### 8. 加入新节点（seal worker node）
+注意：storage miner启动时会默认启动localworker处理task，所以应避免新增worker与storage miner在同一机器运行，否则可能会导致处理过程冲突。
+
+如果新增worker有必要与miner在同一机器运行，或者需要关闭localworker的某些task，可以修改miner配置文件将task设为false：
+```
+[Storage]
+#  AllowPreCommit1 = true
+#  AllowPreCommit2 = true
+#  AllowCommit = true
+#  AllowUnseal = true
+```
+
 #### 1. 修改storage miner ListenAddress并启动
 修改矿工`~/.lotusstorage/config.toml`配置文件中的`ListenAddress`的IP为**新增worker可连接的地址**
 
