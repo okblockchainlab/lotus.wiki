@@ -126,9 +126,37 @@ rm -r ~/.lotus
 也可以`./lotus sync status`查看同步状态
 
 ### 7. 加入新节点（storage miner node）
+#### 1. 启动一个client node
+#### 2. 创建矿工账户
+```
+# 创建矿工账户
+./lotus wallet new bls
+
+# 给矿工账户转账
+./lotus send --source=t3qzsmjiz2wfsxdifo6se4coee2onwd4dgeh463nu45cgc5inxhdets2tw5r4lzuej5f3wiromkgufbxdyrrna t3xauazd7rdxbhdihn4vbqck5f3ojqkytpkvzyb2mvvvkgzvi4dqkgyrkkrqmd5ne2ytdjeh2nopvlo6wpk7ha 10000
+```
+* 注意`--source`为转账from地址，`t3xauazd7rdxbhdihn4vbqck5f3ojqkytpkvzyb2mvvvkgzvi4dqkgyrkkrqmd5ne2ytdjeh2nopvlo6wpk7ha`为新建矿工账户地址
+
+#### 3. 初始化矿工
+```
+rm -r ~/.lotusstorage
+./lotus-storage-miner init  --owner=t3xauazd7rdxbhdihn4vbqck5f3ojqkytpkvzyb2mvvvkgzvi4dqkgyrkkrqmd5ne2ytdjeh2nopvlo6wpk7ha --sector-size=2KiB --nosync
+```
+* 注意`--owner`为新创建的矿工账户地址
+
+#### 4. 启动矿工节点
+```
+./lotus-storage-miner run --nosync
+```
+#### 5. 检查状态和存储文件
+```
+./lotus state list-miner
+./lotus-storage-miner info
+./lotus client deal ...
+```
 
 ### 8. 加入新节点（seal worker node）
-#### 1. 修改storage miner ListenAddress
+#### 1. 修改storage miner ListenAddress并启动
 修改矿工`~/.lotusstorage/config.toml`配置文件中的`ListenAddress`的IP为**新增worker可连接的地址**
 
 ```
