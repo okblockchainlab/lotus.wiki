@@ -162,7 +162,7 @@ rm -r ~/.lotusstorage
 ```
 ./lotus-storage-miner run --nosync
 ```
-#### 5. 检查状态和存储文件
+#### 5. 检查状态和给该矿工存储文件（否则没有算力不能出块）
 ```
 ./lotus state list-miner
 ./lotus-storage-miner info
