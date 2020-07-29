@@ -1,0 +1,28 @@
+@startuml
+!pragma teoz true
+autonumber 1
+Title:filecoin deal处理流程
+actor user
+entity clientNode #navy
+entity minerNode #red
+user -> clientNode: lotus client deal
+clientNode -> clientNode: 校验账户余额
+clientNode -> clientNode: 向chain发送msg锁定账户余额(存储费用)
+clientNode -> clientNode: 等待chain msg处理完成
+clientNode --> minerNode: p2p send deal proposal
+minerNode -> minerNode: 校验deal
+minerNode --> clientNode: deal校验通过，可以上传文件
+clientNode --> minerNode: 传输文件(Graphsync)
+minerNode -> minerNode: 校验文件
+minerNode -> minerNode: 确认miner账户余额充足
+minerNode -> minerNode: 向chain发送msg锁定miner账户余额(存储抵押)
+minerNode -> minerNode: 等待chain msg处理完成
+minerNode -> minerNode: 向chain发送msg将deal信息发布到chain
+minerNode --> clientNode: deal已发布到chain
+clientNode -> clientNode: 确认deal已发布到chain
+& minerNode -> minerNode: seal 文件
+clientNode -> clientNode: 确认deal被矿工存储到扇区并处于active状态
+& minerNode -> minerNode: 确认deal被矿工存储到扇区并处于active状态
+minerNode -> minerNode: 确认deal被矿工存储到扇区并处于active状态
+minerNode -> minerNode: 将deal相关的扇区信息提交到chain
+@enduml
