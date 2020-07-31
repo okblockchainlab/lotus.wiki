@@ -1,3 +1,6 @@
+## lotus miner框架
+filecoin架构图.jpg
+
 ## lotus 节点架构
 ![](./images/lotus-nodes.jpg)
 
