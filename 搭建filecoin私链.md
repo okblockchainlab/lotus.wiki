@@ -217,3 +217,56 @@ export STORAGE_API_INFO=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWF
 ./lotus-seal-worker run --address 10.0.66.14:2347
 ```
 其中`--address`必须是矿工可连接到的地址
+
+### 9. cli远程连接节点(remote API)
+#### 使用`lotus` cli连接远程client node
+1. 修改client node `ListenAddress`
+修改`~/.lotus/config.toml`配置文件中的`ListenAddress`的IP为**cli端可连接的地址**
+
+```
+[API]
+  ListenAddress = "/ip4/127.0.0.1/tcp/2345/http"
+#  RemoteListenAddress = "127.0.0.1:2345"
+#  Timeout = "30s"
+#
+```
+
+比如内网地址`/ip4/192.168.13.130/tcp/2345/http`，或者直接用`0.0.0.0`
+2. 生成 auth token
+```
+./lotus auth api-info --perm admin
+FULLNODE_API_INFO=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWFkIiwid3JpdGUiLCJzaWduIiwiYWRtaW4iXX0.RXfzsWGl2QjQfQ73y2mO8aXUU0opUjzt1UVuzD1UdjI:/ip4/192.168.13.130/tcp/1234/http
+```
+3. 设置cli端环境变量`FULLNODE_API_INFO`
+```
+ export FULLNODE_API_INFO=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWFkIiwid3JpdGUiLCJzaWduIiwiYWRtaW4iXX0.RXfzsWGl2QjQfQ73y2mO8aXUU0opUjzt1UVuzD1UdjI:/ip4/192.168.13.130/tcp/1234/http
+```
+然后使用lotus先关命令即可操作远程client node，如`./lotus daemon stop`
+
+#### 使用`lotus-storage-miner` cli连接远程storage miner node
+#### 使用`lotus` cli连接远程client node
+1. 修改miner node `ListenAddress`
+修改`~/.lotusstorage/config.toml`配置文件中的`ListenAddress`的IP为**cli端可连接的地址**
+
+```
+[API]
+  ListenAddress = "/ip4/127.0.0.1/tcp/2345/http"
+#  RemoteListenAddress = "127.0.0.1:2345"
+#  Timeout = "30s"
+#
+```
+
+比如内网地址`/ip4/192.168.13.130/tcp/2345/http`，或者直接用`0.0.0.0`
+2. 生成 auth token
+```
+./lotus-storage-miner auth create-token --perm admin
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWFkIiwid3JpdGUiLCJzaWduIiwiYWRtaW4iXX0.2mkieMGKBDkH6vZtanxKQ5W4B_b_Uz0Lz7IGxGBJ-Ts
+
+cat ~/.lotusstorage/api
+/ip4/192.168.13.130/tcp/2345/http
+```
+3. 设置cli端环境变量`STORAGE_API_INFO`
+```
+export STORAGE_API_INFO=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWFkIiwid3JpdGUiLCJzaWduIiwiYWRtaW4iXX0.2mkieMGKBDkH6vZtanxKQ5W4B_b_Uz0Lz7IGxGBJ-Ts:/ip4/192.168.13.130/tcp/2345/http
+```
+然后使用lotus-storage-miner先关命令即可操作远程miner node，如`./lotus-storage-miner stop`
