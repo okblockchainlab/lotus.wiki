@@ -219,7 +219,7 @@ export STORAGE_API_INFO=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWF
 其中`--address`必须是矿工可连接到的地址
 
 ### 9. cli远程连接节点(remote API)
-#### 使用`lotus` cli连接远程client node
+#### 9.1 使用`lotus` cli连接远程client node
 1. 修改client node `ListenAddress`
 修改`~/.lotus/config.toml`配置文件中的`ListenAddress`的IP为**cli端可连接的地址**
 
@@ -243,8 +243,7 @@ FULLNODE_API_INFO=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJBbGxvdyI6WyJyZWFkIiwid
 ```
 然后使用lotus先关命令即可操作远程client node，如`./lotus daemon stop`
 
-#### 使用`lotus-storage-miner` cli连接远程storage miner node
-#### 使用`lotus` cli连接远程client node
+#### 9.2 使用`lotus-storage-miner` cli连接远程storage miner node
 1. 修改miner node `ListenAddress`
 修改`~/.lotusstorage/config.toml`配置文件中的`ListenAddress`的IP为**cli端可连接的地址**
 
