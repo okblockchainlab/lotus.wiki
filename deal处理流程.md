@@ -11,4 +11,4 @@
 ![](./images/retrieve-deal-seq.png)
 
 ### 状态转换
-![](./images/retrieve-deal-status.png)
+![](./images/retrieve-deal-status.jpg)
