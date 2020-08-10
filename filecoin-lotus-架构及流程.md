@@ -1,8 +1,11 @@
 ## lotus miner框架
 ![](./images/lotus-miner.jpg)
 
-## lotus Sealing框架
+## lotus Sealing(PoRep)框架
 ![](./images/lotus-sealing.jpg)
+
+## lotus Sealing(PoRep)状态转换图
+![](./images/lotus-sector-status.jpg)
 
 ## lotus Message处理框架
 ![](./images/lotus-Message.jpg)
