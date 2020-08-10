@@ -11,7 +11,7 @@
 ![](./images/lotus-windowPost.png)
 
 ## lotus winingPost时序图
-![](./images/lotus-winingPost.jpg)
+![](./images/lotus-winingPost.png)
 
 ## lotus Message处理框架
 ![](./images/lotus-Message.jpg)
