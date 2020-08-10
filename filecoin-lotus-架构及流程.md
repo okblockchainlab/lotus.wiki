@@ -5,7 +5,7 @@
 ![](./images/lotus-sealing.jpg)
 
 ## lotus Message处理框架
-![](./images/lotus-message.jpg)
+![](./images/lotus-Message.jpg)
 
 ## lotus 节点架构
 ![](./images/lotus-nodes.jpg)
