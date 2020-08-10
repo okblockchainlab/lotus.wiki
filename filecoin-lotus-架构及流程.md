@@ -1,6 +1,9 @@
 ## lotus miner框架
 ![](./images/lotus-miner.jpg)
 
+## lotus Sealing框架
+![](./images/lotus-sealing.jpg)
+
 ## lotus Message处理框架
 ![](./images/lotus-message.jpg)
 
