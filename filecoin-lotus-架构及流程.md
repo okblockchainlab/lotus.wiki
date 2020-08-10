@@ -8,7 +8,7 @@
 ![](./images/lotus-sector-status.jpg)
 
 ## lotus WindowPost时序图
-![](./images/lotus-windowPost.jpg)
+![](./images/lotus-windowPost.png)
 
 ## lotus winingPost时序图
 ![](./images/lotus-winingPost.jpg)
