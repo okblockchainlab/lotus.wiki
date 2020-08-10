@@ -7,6 +7,12 @@
 ## lotus Sealing(PoRep)状态转换图
 ![](./images/lotus-sector-status.jpg)
 
+## lotus WindowPost时序图
+![](./images/lotus-windowPost.jpg)
+
+## lotus winingPost时序图
+![](./images/lotus-winingPost.jpg)
+
 ## lotus Message处理框架
 ![](./images/lotus-Message.jpg)
 
