@@ -1,3 +1,14 @@
+```
+-Precommit Phase1 + Phase2
+--precommit阶段处理过程
+--sdr算法流程图(简略)
+---sdr算法优化(coming soon)
+---base nodes 选择流程图(简略)
+---expansion nodes 选择流程图(简略)
+---单个node的计算过程
+-参考链接
+```
+
 # Precommit Phase1 + Phase2
 ## precommit阶段处理过程
 * Phase1 ：
