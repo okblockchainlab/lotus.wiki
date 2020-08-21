@@ -104,7 +104,13 @@ lotus目前有三个版本的计算
 3. portable: 跨平台的版本
 ```
 
-## uml类图
+## uml类
+![](./images/Rust-fil-proof_uml.png)
+```
+主要代码路径：
+storge-proofs/porep/src
+storge-proofs/core/src
+```
 
 # 参考链接
 * [Deep into SDR algorithm](https://medium.com/@starli/filecoin-deep-into-sdr-algorithm-9c7dcc132875)
