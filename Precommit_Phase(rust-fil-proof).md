@@ -33,7 +33,7 @@ Coming soon
 ![](./images/sdr-calculation.png)
 
 #### 单个node的计算过程
-![](./images/expansion-nodes-election.png)
+![](./images/sdr-one-node.png)
 ```
 1. ID信息：replica ID & Node ID
 2. base nodes的节点数据
@@ -51,7 +51,7 @@ Coming soon
 ```
 
 #### expansion nodes 依赖节点确定流程图
-![](./images/sdr-one-node.png)
+![](./images/expansion-nodes-election.png)
 * 代码位置 storage-proofs/porep/src/stacked/vanilla/graph.rs
 ```
 1. 依赖关系使用Feistel加密算法(充当随机数), 该算法依赖blake2b算法
